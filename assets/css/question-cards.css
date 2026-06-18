@@ -1,0 +1,371 @@
+/**
+ * AnteEnti Telugu Q&A UI
+ *
+ * File:
+ * assets/css/question-cards.css
+ *
+ * Purpose:
+ * This file now controls only the AnsPress question list shell.
+ *
+ * It should handle:
+ * - AnsPress main container reset
+ * - question list toolbar
+ * - filter links
+ * - question list wrapper spacing
+ * - empty states
+ * - pagination
+ * - mobile toolbar refinement
+ *
+ * Important architecture note:
+ * The actual reusable Question Card component styles have moved to:
+ *
+ * assets/css/components/question-card.css
+ *
+ * The smaller inner component styles have moved to:
+ *
+ * assets/css/components/meta-row.css
+ * assets/css/components/pill.css
+ *
+ * Current CSS architecture:
+ *
+ * question-cards.css
+ * ↓
+ * List/page shell styles only
+ *
+ * components/question-card.css
+ * ↓
+ * Reusable Question Card Component styles
+ *
+ * components/meta-row.css
+ * ↓
+ * Reusable Meta Row Component styles
+ *
+ * components/pill.css
+ * ↓
+ * Reusable Pill Component styles
+ *
+ * This keeps the project moving toward:
+ *
+ * Pages
+ * ↓
+ * Components
+ * ↓
+ * Templates
+ * ↓
+ * Connectors
+ * ↓
+ * Data Sources
+ */
+
+
+/* ---------------------------------------------------------
+   1. AnsPress Main Container Reset
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui #anspress,
+body.anteenti-qa-ui .anspress {
+	font-family: var(--anteenti-font-main);
+	color: var(--anteenti-color-text);
+}
+
+body.anteenti-qa-ui #anspress {
+	background: transparent;
+}
+
+body.anteenti-qa-ui #anspress * {
+	box-sizing: border-box;
+}
+
+
+/* ---------------------------------------------------------
+   2. AnsPress Question List Toolbar
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui #anspress .ap-list-head {
+	margin-bottom: var(--anteenti-space-md);
+	padding: var(--anteenti-space-md);
+	background: var(--anteenti-color-surface);
+	border: 1px solid var(--anteenti-color-border);
+	border-radius: var(--anteenti-radius-lg);
+	box-shadow: var(--anteenti-shadow-xs);
+}
+
+body.anteenti-qa-ui #anspress .ap-list-head .ap-btn,
+body.anteenti-qa-ui #anspress .ap-list-head button,
+body.anteenti-qa-ui #anspress .ap-list-head input[type="submit"] {
+	min-height: 38px;
+	padding: 8px 14px;
+	border: 1px solid transparent;
+	border-radius: var(--anteenti-radius-pill);
+	background: var(--anteenti-color-action);
+	color: #ffffff;
+	font-family: var(--anteenti-font-main);
+	font-size: 0.9rem;
+	font-weight: 700;
+	line-height: 1.2;
+	cursor: pointer;
+	transition:
+		background-color var(--anteenti-transition-fast),
+		box-shadow var(--anteenti-transition-fast),
+		transform var(--anteenti-transition-fast);
+}
+
+body.anteenti-qa-ui #anspress .ap-list-head .ap-btn:hover,
+body.anteenti-qa-ui #anspress .ap-list-head button:hover,
+body.anteenti-qa-ui #anspress .ap-list-head input[type="submit"]:hover {
+	background: var(--anteenti-color-action-dark);
+	color: #ffffff;
+	box-shadow: var(--anteenti-shadow-xs);
+	transform: translateY(-1px);
+}
+
+body.anteenti-qa-ui #anspress .ap-list-head input[type="search"],
+body.anteenti-qa-ui #anspress .ap-list-head input[type="text"] {
+	min-height: 40px;
+	padding: 9px 12px;
+	border: 1px solid var(--anteenti-color-border-strong);
+	border-radius: var(--anteenti-radius-md);
+	background: #ffffff;
+	color: var(--anteenti-color-text);
+	font-family: var(--anteenti-font-main);
+	font-size: 0.95rem;
+}
+
+body.anteenti-qa-ui #anspress .ap-list-head input[type="search"]:focus,
+body.anteenti-qa-ui #anspress .ap-list-head input[type="text"]:focus {
+	outline: none;
+	border-color: var(--anteenti-color-primary);
+	box-shadow: 0 0 0 3px rgba(122, 31, 43, 0.12);
+}
+
+body.anteenti-qa-ui #anspress .ap-list-head a {
+	color: var(--anteenti-color-primary);
+	font-family: var(--anteenti-font-main);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+body.anteenti-qa-ui #anspress .ap-list-head a:hover {
+	color: var(--anteenti-color-primary-dark);
+	text-decoration: none;
+}
+
+
+/* ---------------------------------------------------------
+   3. AnsPress Filter Links
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui #anspress .ap-filters {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: var(--anteenti-space-sm);
+	color: var(--anteenti-color-muted);
+	font-size: 0.9rem;
+}
+
+body.anteenti-qa-ui #anspress .ap-filters a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 30px;
+	padding: 5px 10px;
+	background: var(--anteenti-color-bg-soft);
+	border: 1px solid var(--anteenti-color-border);
+	border-radius: var(--anteenti-radius-pill);
+	color: var(--anteenti-color-primary);
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+body.anteenti-qa-ui #anspress .ap-filters a:hover,
+body.anteenti-qa-ui #anspress .ap-filters a.active {
+	background: var(--anteenti-color-primary-soft);
+	border-color: rgba(122, 31, 43, 0.18);
+	color: var(--anteenti-color-primary-dark);
+}
+
+
+/* ---------------------------------------------------------
+   4. Question List Wrapper
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui #anspress .ap-questions,
+body.anteenti-qa-ui #anspress .ap-questions-list {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: 0;
+}
+
+@media (min-width: 769px) {
+	body.anteenti-qa-ui #anspress .ap-questions,
+	body.anteenti-qa-ui #anspress .ap-questions-list {
+		gap: 18px;
+	}
+}
+
+
+/* ---------------------------------------------------------
+   5. Empty State
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui #anspress .ap-no-questions,
+body.anteenti-qa-ui #anspress .ap-notice,
+body.anteenti-qa-ui #anspress .ap-notice-red,
+body.anteenti-qa-ui #anspress .ap-notice-yellow,
+body.anteenti-qa-ui #anspress .ap-notice-blue,
+body.anteenti-qa-ui #anspress .ap-notice-gray {
+	margin: 0;
+	padding: var(--anteenti-space-lg);
+	background: var(--anteenti-color-surface);
+	border: 1px solid var(--anteenti-color-border);
+	border-radius: var(--anteenti-radius-lg);
+	box-shadow: var(--anteenti-shadow-xs);
+	color: var(--anteenti-color-muted);
+	font-family: var(--anteenti-font-main);
+	font-size: 0.95rem;
+	line-height: 1.7;
+	text-align: center;
+}
+
+
+/* ---------------------------------------------------------
+   6. Pagination
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui #anspress .ap-pagination,
+body.anteenti-qa-ui #anspress .pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: var(--anteenti-space-lg);
+}
+
+body.anteenti-qa-ui #anspress .ap-pagination a,
+body.anteenti-qa-ui #anspress .ap-pagination span,
+body.anteenti-qa-ui #anspress .pagination a,
+body.anteenti-qa-ui #anspress .pagination span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 36px;
+	padding: 0 10px;
+	background: var(--anteenti-color-surface);
+	border: 1px solid var(--anteenti-color-border);
+	border-radius: var(--anteenti-radius-pill);
+	color: var(--anteenti-color-primary);
+	font-family: var(--anteenti-font-main);
+	font-size: 0.9rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+body.anteenti-qa-ui #anspress .ap-pagination .current,
+body.anteenti-qa-ui #anspress .pagination .current,
+body.anteenti-qa-ui #anspress .ap-pagination a:hover,
+body.anteenti-qa-ui #anspress .pagination a:hover {
+	background: var(--anteenti-color-primary);
+	border-color: var(--anteenti-color-primary);
+	color: #ffffff;
+}
+
+
+/* ---------------------------------------------------------
+   7. Home Feed Minor Spacing
+--------------------------------------------------------- */
+
+body.anteenti-qa-page-home .anteenti-home-feed #anspress {
+	margin-top: var(--anteenti-space-sm);
+}
+
+
+/* ---------------------------------------------------------
+   8. Strong Mobile Toolbar Refinement
+--------------------------------------------------------- */
+
+@media (max-width: 768px) {
+	body.anteenti-qa-ui #anspress .ap-list-head {
+		padding: 12px;
+		border-radius: var(--anteenti-radius-lg);
+	}
+
+	body.anteenti-qa-ui #anspress .ap-list-head form {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	body.anteenti-qa-ui #anspress .ap-list-head input[type="search"],
+	body.anteenti-qa-ui #anspress .ap-list-head input[type="text"] {
+		width: 100%;
+		min-height: 42px;
+		order: 1;
+	}
+
+	body.anteenti-qa-ui #anspress .ap-list-head input[type="submit"],
+	body.anteenti-qa-ui #anspress .ap-list-head button {
+		width: 100%;
+		min-height: 40px;
+		order: 2;
+	}
+
+	body.anteenti-qa-ui #anspress .ap-list-head .ap-btn {
+		width: 100%;
+		min-height: 40px;
+		order: 3;
+	}
+
+	body.anteenti-qa-ui #anspress .ap-filters {
+		order: 4;
+		display: flex !important;
+		flex-direction: row !important;
+		flex-wrap: nowrap !important;
+		align-items: center !important;
+		justify-content: flex-start !important;
+		gap: 8px;
+		width: 100%;
+		max-width: 100%;
+		overflow-x: auto;
+		overflow-y: hidden;
+		margin-top: 2px;
+		padding: 4px 0 6px;
+		white-space: nowrap;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	body.anteenti-qa-ui #anspress .ap-filters::-webkit-scrollbar {
+		display: none;
+	}
+
+	body.anteenti-qa-ui #anspress .ap-filters > * {
+		flex: 0 0 auto !important;
+		width: auto !important;
+		max-width: none !important;
+		white-space: nowrap !important;
+	}
+
+	body.anteenti-qa-ui #anspress .ap-filters a,
+	body.anteenti-qa-ui #anspress .ap-filters span {
+		display: inline-flex !important;
+		align-items: center;
+		justify-content: center;
+		min-height: 30px;
+		padding: 5px 10px;
+		border-radius: var(--anteenti-radius-pill);
+		font-size: 0.8rem;
+		line-height: 1.2;
+	}
+
+	body.anteenti-qa-ui #anspress .ap-filters br {
+		display: none !important;
+	}
+}

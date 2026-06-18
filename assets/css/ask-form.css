@@ -1,0 +1,443 @@
+/* =========================================================
+   AnteEnti Telugu QA UI
+   Step 9: Ask Question Form Page Layout
+   File: assets/css/ask-form.css
+   Scope: Ask Question page only
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. Page shell
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask {
+  background: var(--aqa-bg, #f8fafc);
+  overflow-x: hidden;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask * {
+  box-sizing: border-box;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask #content {
+  padding-bottom: 104px;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .single-page-container,
+body.anteenti-qa-ui.anteenti-qa-page-ask .nv-single-page-wrap,
+body.anteenti-qa-ui.anteenti-qa-page-ask .nv-content-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+
+/* ---------------------------------------------------------
+   2. Page title
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .nv-page-title-wrap {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 22px 16px 8px;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .nv-page-title h1 {
+  margin: 0;
+  color: var(--aqa-heading, #231f20);
+  font-family: var(--aqa-font, "Anek Telugu", system-ui, sans-serif);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+
+
+/* ---------------------------------------------------------
+   3. AnsPress ask wrapper
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress,
+body.anteenti-qa-ui.anteenti-qa-page-ask .anspress {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px 12px 104px;
+  color: var(--aqa-text, #231f20);
+  font-family: var(--aqa-font, "Anek Telugu", system-ui, sans-serif);
+}
+
+
+/* ---------------------------------------------------------
+   4. Ask form main card
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask #ap-ask-page,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-ask-page,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-wrapper,
+body.anteenti-qa-ui.anteenti-qa-page-ask form#ask_form,
+body.anteenti-qa-ui.anteenti-qa-page-ask form.ap-form {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 24px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(143, 29, 35, 0.12);
+  border-radius: 24px;
+  box-shadow: 0 14px 36px rgba(35, 31, 32, 0.08);
+}
+
+@media (min-width: 768px) {
+  body.anteenti-qa-ui.anteenti-qa-page-ask #ap-ask-page,
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-ask-page,
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-wrapper,
+  body.anteenti-qa-ui.anteenti-qa-page-ask form#ask_form,
+  body.anteenti-qa-ui.anteenti-qa-page-ask form.ap-form {
+    padding: 24px;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   5. Form rows
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-group,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-field,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-fields {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 18px;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-label,
+body.anteenti-qa-ui.anteenti-qa-page-ask label {
+  display: block;
+  margin-bottom: 8px;
+  color: #231f20;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-desc,
+body.anteenti-qa-ui.anteenti-qa-page-ask .description,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-field-desc {
+  margin-top: 6px;
+  color: #6b625f;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+
+/* ---------------------------------------------------------
+   6. Inputs, textarea, select
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask input[type="text"],
+body.anteenti-qa-ui.anteenti-qa-page-ask input[type="search"],
+body.anteenti-qa-ui.anteenti-qa-page-ask input[type="url"],
+body.anteenti-qa-ui.anteenti-qa-page-ask input[type="email"],
+body.anteenti-qa-ui.anteenti-qa-page-ask textarea,
+body.anteenti-qa-ui.anteenti-qa-page-ask select,
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-input {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: #fffdf7;
+  border: 1px solid #eadfd5;
+  border-radius: 16px;
+  color: #231f20;
+  font-family: var(--aqa-font, "Anek Telugu", system-ui, sans-serif);
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask textarea {
+  min-height: 190px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask input:focus,
+body.anteenti-qa-ui.anteenti-qa-page-ask textarea:focus,
+body.anteenti-qa-ui.anteenti-qa-page-ask select:focus,
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-input.focus {
+  outline: none;
+  border-color: rgba(143, 29, 35, 0.55);
+  box-shadow: 0 0 0 4px rgba(143, 29, 35, 0.12);
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask input::placeholder,
+body.anteenti-qa-ui.anteenti-qa-page-ask textarea::placeholder {
+  color: #9b8f89;
+}
+
+
+/* ---------------------------------------------------------
+   7. Question title input emphasis
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask input[name="post_title"],
+body.anteenti-qa-ui.anteenti-qa-page-ask input[name="question_title"],
+body.anteenti-qa-ui.anteenti-qa-page-ask #post_title,
+body.anteenti-qa-ui.anteenti-qa-page-ask #question-title {
+  min-height: 56px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+
+/* ---------------------------------------------------------
+   8. Editor area
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .wp-editor-wrap,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-editor {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .wp-editor-container {
+  border: 1px solid #eadfd5;
+  border-radius: 0 0 16px 16px;
+  overflow: hidden;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .quicktags-toolbar,
+body.anteenti-qa-ui.anteenti-qa-page-ask .mce-toolbar-grp {
+  background: #fff8e6;
+  border-color: #eadfd5;
+}
+
+
+/* ---------------------------------------------------------
+   9. Category and tag selectors
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-control {
+  width: 100%;
+  max-width: 100%;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-input > div,
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-input .item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fff8e6;
+  border: 1px solid #f1cda7;
+  color: #8f1d23;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-dropdown {
+  border: 1px solid #eadfd5;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(35, 31, 32, 0.12);
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-dropdown-content .option {
+  padding: 10px 12px;
+  color: #231f20;
+  font-family: var(--aqa-font, "Anek Telugu", system-ui, sans-serif);
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-dropdown-content .option:hover,
+body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-dropdown-content .active {
+  background: #fff8e6;
+  color: #8f1d23;
+}
+
+
+/* ---------------------------------------------------------
+   10. Notices and errors
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-notice,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-error,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-warning,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-error {
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-notice {
+  background: #fff8e6;
+  border: 1px solid #f1cda7;
+  color: #8f1d23;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-error,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+
+/* ---------------------------------------------------------
+   11. Submit area
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-submit,
+body.anteenti-qa-ui.anteenti-qa-page-ask .ap-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #f0e2d1;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress .ap-btn,
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress button,
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress input[type="submit"] {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--aqa-font, "Anek Telugu", system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress input[type="submit"],
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress .ap-btn-primary,
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress button[type="submit"] {
+  background: #8f1d23;
+  border-color: #8f1d23;
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(143, 29, 35, 0.24);
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress input[type="submit"]:hover,
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress .ap-btn-primary:hover,
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress button[type="submit"]:hover {
+  background: #73161b;
+  border-color: #73161b;
+}
+
+
+/* ---------------------------------------------------------
+   12. Mobile sticky submit action
+--------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  body.anteenti-qa-ui.anteenti-qa-page-ask .single-page-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  body.anteenti-qa-ui.anteenti-qa-page-ask .nv-page-title-wrap {
+    padding: 18px 14px 6px;
+  }
+
+  body.anteenti-qa-ui.anteenti-qa-page-ask .nv-page-title h1 {
+    font-size: 1.85rem;
+    line-height: 1.32;
+  }
+
+  body.anteenti-qa-ui.anteenti-qa-page-ask #anspress,
+  body.anteenti-qa-ui.anteenti-qa-page-ask .anspress {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 124px;
+  }
+
+  body.anteenti-qa-ui.anteenti-qa-page-ask #ap-ask-page,
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-ask-page,
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-wrapper,
+  body.anteenti-qa-ui.anteenti-qa-page-ask form#ask_form,
+  body.anteenti-qa-ui.anteenti-qa-page-ask form.ap-form {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  body.anteenti-qa-ui.anteenti-qa-page-ask input[type="text"],
+  body.anteenti-qa-ui.anteenti-qa-page-ask input[type="search"],
+  body.anteenti-qa-ui.anteenti-qa-page-ask input[type="url"],
+  body.anteenti-qa-ui.anteenti-qa-page-ask input[type="email"],
+  body.anteenti-qa-ui.anteenti-qa-page-ask textarea,
+  body.anteenti-qa-ui.anteenti-qa-page-ask select,
+  body.anteenti-qa-ui.anteenti-qa-page-ask .selectize-input {
+    font-size: 16px;
+    border-radius: 14px;
+  }
+
+  body.anteenti-qa-ui.anteenti-qa-page-ask textarea {
+    min-height: 170px;
+  }
+
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-submit,
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-submit {
+    position: sticky;
+    bottom: 82px;
+    z-index: 50;
+
+    display: flex;
+    justify-content: center;
+
+    margin: 22px -4px 0;
+    padding: 10px;
+
+    background: rgba(255, 248, 230, 0.94);
+    border: 1px solid rgba(143, 29, 35, 0.12);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(35, 31, 32, 0.14);
+    backdrop-filter: blur(12px);
+  }
+
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-submit input[type="submit"],
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-form-submit button[type="submit"],
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-submit input[type="submit"],
+  body.anteenti-qa-ui.anteenti-qa-page-ask .ap-submit button[type="submit"] {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   13. Accessibility
+--------------------------------------------------------- */
+
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress a:focus-visible,
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress button:focus-visible,
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress input:focus-visible,
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress textarea:focus-visible,
+body.anteenti-qa-ui.anteenti-qa-page-ask #anspress select:focus-visible {
+  outline: 3px solid rgba(143, 29, 35, 0.28);
+  outline-offset: 2px;
+}
+
+body.anteenti-qa-ui.anteenti-qa-page-ask img {
+  max-width: 100%;
+  height: auto;
+}
